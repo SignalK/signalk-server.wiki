@@ -12,4 +12,5 @@ Prerequisites:
 -On the primary "signal" boat for the race, connect to the signalk-server instance (either internet or intranet) to which all race management craft are connected. WebApps are configured to detect and display AIS targets. In this instance, we used Kip to retrieve the heading, TWDg and TWS from the 'signal' vessel and 3 additional vessels (Pin1, Pin2, and Roam). 
 ![](https://img1.wsimg.com/isteam/ip/7ef21a79-1440-4f23-8f6c-a8fba3eeadaf/ef8a1a15-1887-467e-8c9a-d6cefe7f32d4.PNG/:/rs=w:800,h:1000,cg:true,m/cr=w:1600,h:1000,a:cc)
 
+We enabled AIS targets on the tuktuk chartplotter app and were intermittently (per the update interval specified in the cloud plugin) to see the other vessels on the same network but the targets did not persistently display on the chartplotter.
 
