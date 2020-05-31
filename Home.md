@@ -1,1 +1,1 @@
-Welcome to the signalk-server-node wiki!
+[FAQ](https://github.com/SignalK/signalk-server-node/wiki/FAQ:-Frequently-Asked-Questions)
