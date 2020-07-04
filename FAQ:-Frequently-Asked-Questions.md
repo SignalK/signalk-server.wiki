@@ -9,6 +9,8 @@ Remove this section from your settings.json (that is usually located at $HOME/.s
   },
 ```
 
+If your server is started with `--securityenabled` argument you need to remove that to disable security.
+
 #### WebSocket connections are being dropped and syslog shows "Send buffer overflow, terminating connection"
 
 Some WebSocket client connects with a url that causes the server to send it data continuously, but the client never reads the data. The outgoing buffer on the server grows and eventually the server cuts the connection to safeguard its wellbeing. The client should connect with `subscribe=none` query parameter, if it does not care for the data stream.
