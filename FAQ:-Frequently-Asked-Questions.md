@@ -16,3 +16,38 @@ If your server is started with `--securityenabled` argument you need to remove t
 Some WebSocket client connects with a url that causes the server to send it data continuously, but the client never reads the data. The outgoing buffer on the server grows and eventually the server cuts the connection to safeguard its wellbeing. The client should connect with `subscribe=none` query parameter, if it does not care for the data stream.
 
 
+#### How do I get NMEA2000 (CAN bus) data to my Raspberry Pi?
+
+Receiving NMEA2000 data requires a [CAN bus](https://en.wikipedia.org/wiki/CAN_bus) transceiver to be connected to your SBC. There is a multitude of chips, devices, HATs, adapters and other solutions out there that roughly be divided into two categories: NMEA 2000 Gateways and Socketcan-compatible hardware. The Node.js Signal K server supports **all** socketcan-compatible hardware (some are well tested by other community members, others less so) and a few NMEA 2000 gateways.
+
+_Supported NMEA 2000 gateways_
+
+Node.js Signal K server gateway support is determined by the devices supported by [canboat(js)](https://github.com/canboat). At the time of writing, the following gateways are supported:
+
+- [Actisense NGT-1](https://www.actisense.com/products/ngt-1-nmea-2000-to-pc-interface/)
+- [Digital Yacht iKonvert](https://digitalyacht.co.uk/product/ikonvert-nmea-2000-to-usb/)
+- [Digital Yacht NavLink 2](https://digitalyachtamerica.com/product/navlink2/)
+- [Yacht Devices YDEN-02](https://www.yachtd.com/products/ethernet_gateway.html)
+- [Yacht Devices YDWG-02](https://www.yachtd.com/products/wifi_gateway.html)
+
+_Socketcan-compatible CAN transceivers_
+
+Socketcan is a Linux kernel extension that publishes a compatible CAN transceiver as a network interface, allowing programs to open sockets to the CAN bus. Unlike the NMEA2000 Gateways, some configuration may be necessary (such as setting up the network interface to be set up at boot, with the right bitrate). The amount of configuration and correct settings depend on the transceiver and firmware used.
+
+- [Canable](https://canable.io) - with `candlelight` firmware
+- [PEAK CANbus products](https://www.peak-system.com/Products.57.0.html?&L=1) - I tested the PCI-e and USB products, but it stands to reason that others would work too*
+- [PiCAN 2 & PiCAN 2 Duo](http://skpang.co.uk/catalog/pican2-canbus-board-for-raspberry-pi-23-p-1475.html) - for RPi 2/3
+- [PiCAN 3](http://skpang.co.uk/catalog/pican3-canbus-board-for-raspberry-pi-4-with-3a-smps-rtc-p-1572.html?zenid=6s1fjupcncl6j2d6smrsuoidf7s70g68) - For RPi 4
+- UDOO Neo and UDOO Dual/Quad (`flexcan`) with a basic transceiver such as a [SN65HVD230](https://www.waveshare.com/sn65hvd230-can-board.htm) - requires a recompiled `dtoverlay`**
+
+_*Note: PEAK provides SLCAN drivers, but they should not be necessary on Linux. When using SLCAN the CAN adapters shows up as a serial device instead of a socketcan device._
+
+_**Note: UDOO is a full-fledged SBC, which can run Node.js Signal K server_
+
+Keep in mind that this list is incomplete. Most other socketcan-compatible boards and chips will work, but have not been tested yet. Just keep in mind that you, preferably, want a opto-isolated solution. Are you using a CAN transceiver not on this list? Please add!
+
+
+
+
+
+
