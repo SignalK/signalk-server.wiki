@@ -32,13 +32,15 @@ Node.js Signal K server gateway support is determined by the devices supported b
 
 _Socketcan-compatible CAN transceivers_
 
-Socketcan is a Linux kernel extension that publishes a compatible CAN transceiver as a network interface, allowing programs to open sockets to the CAN bus. Unlike the NMEA2000 Gateways, some configuration may be necessary (such as setting up the network interface to be set up at boot, with the right bitrate). The amount of configuration and correct settings depend on the transceiver and firmware used.
+Socketcan is a Linux kernel extension that publishes a compatible CAN transceiver as a network interface, allowing programs to open sockets to the CAN bus. Unlike the NMEA2000 Gateways, some configuration may be necessary (such as setting up the network interface to be set up at boot, with the right bitrate). The amount of configuration and correct settings depend on the transceiver and firmware used. These solutions are usually cheaper than an NMEA2000 Gateway, but require more DIY to get up and running, and carry no NMEA certification.
+
+To set-up a socketcan device for NMEA 2000, you run the command: `sudo ip link set up can0 type can bitrate 250000`. However, that only persists until the next reboot. Consult the internet for instructions for your Linux distro and CAN transceiver on how to configure your system to enable the CAN interface at boot time. 
 
 - [Canable](https://canable.io) - with `candlelight` firmware
 - [PEAK CANbus products](https://www.peak-system.com/Products.57.0.html?&L=1) - I tested the PCI-e and USB products, but it stands to reason that others would work too*
 - [PiCAN 2 & PiCAN 2 Duo](http://skpang.co.uk/catalog/pican2-canbus-board-for-raspberry-pi-23-p-1475.html) - for RPi 2/3
 - [PiCAN 3](http://skpang.co.uk/catalog/pican3-canbus-board-for-raspberry-pi-4-with-3a-smps-rtc-p-1572.html?zenid=6s1fjupcncl6j2d6smrsuoidf7s70g68) - For RPi 4
-- UDOO Neo and UDOO Dual/Quad (`flexcan`) with a basic transceiver such as a [SN65HVD230](https://www.waveshare.com/sn65hvd230-can-board.htm) - requires a recompiled `dtoverlay`**
+- [UDOO Neo](https://www.udoo.org/udoo-neo/) and [UDOO Dual/Quad](https://www.udoo.org/get-started-quaddual/) (using `flexcan`) with a transceiver such as a [SN65HVD230](https://www.waveshare.com/sn65hvd230-can-board.htm) - requires a recompiled `dtoverlay`**
 
 _*Note: PEAK provides SLCAN drivers, but they should not be necessary on Linux. When using SLCAN the CAN adapters shows up as a serial device instead of a socketcan device._
 
