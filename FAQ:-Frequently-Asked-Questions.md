@@ -16,9 +16,9 @@ If your server is started with `--securityenabled` argument you need to remove t
 Some WebSocket client connects with a url that causes the server to send it data continuously, but the client never reads the data. The outgoing buffer on the server grows and eventually the server cuts the connection to safeguard its wellbeing. The client should connect with `subscribe=none` query parameter, if it does not care for the data stream.
 
 
-#### How do I get NMEA2000 (CAN bus) data to my Raspberry Pi?
+#### How do I integrate with NMEA2000 (CAN bus)?
 
-Receiving NMEA2000 data requires a [CAN bus](https://en.wikipedia.org/wiki/CAN_bus) transceiver to be connected to your SBC. There is a multitude of chips, devices, HATs, adapters and other solutions out there that roughly be divided into two categories: NMEA 2000 Gateways and Socketcan-compatible hardware. The Node.js Signal K server supports **all** socketcan-compatible hardware (some are well tested by other community members, others less so) and a few NMEA 2000 gateways.
+Receiving NMEA2000 data requires a [CAN bus](https://en.wikipedia.org/wiki/CAN_bus) transceiver to be connected to your system. There is a multitude of chips, devices, HATs, adapters and other solutions out there that roughly be divided into two categories: NMEA 2000 Gateways and Socketcan-compatible hardware. The Node.js Signal K server supports **all** socketcan-compatible hardware (some are well tested by other community members, others less so) and a few NMEA 2000 gateways.
 
 _Supported NMEA 2000 gateways_
 
@@ -47,7 +47,9 @@ _*Note: PEAK provides SLCAN drivers, but they should not be necessary on Linux. 
 
 _**Note: UDOO is a full-fledged SBC, which can run Node.js Signal K server_
 
-Keep in mind that this list is incomplete. Most other socketcan-compatible boards and chips will work, but have not been tested yet. Just keep in mind that you, preferably, want a opto-isolated solution. Are you using a CAN transceiver not on this list? Please add!
+Keep in mind that this list is incomplete. Most other socketcan-compatible boards and chips will work, but have not been tested yet. Just keep in mind that you, preferably, want a opto-isolated solution. 
+
+Are you using a CAN transceiver not on this list? Please add!
 
 
 
