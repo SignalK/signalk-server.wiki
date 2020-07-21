@@ -1,5 +1,9 @@
 Please, feel free to add new entries, if you can include the answer. Questions without answers in [Signal K Slack](https://app.slack.com/client/T02ENM6QA/C02ENM6QJ) ([join](http://slack-invite.signalk.org/)) or as Github Issues.
 
+#### Where is the server’s log?
+
+On Raspberry Pi the log is at /var/log/syslog .
+
 #### How to disable security? OR I have lost my admin password, what do I do?
 
 Remove this section from your settings.json (that is usually located at $HOME/.signalk/settings.json)
