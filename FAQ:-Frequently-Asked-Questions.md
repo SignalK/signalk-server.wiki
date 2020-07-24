@@ -1,5 +1,11 @@
 Please, feel free to add new entries, if you can include the answer. Questions without answers in [Signal K Slack](https://app.slack.com/client/T02ENM6QA/C02ENM6QJ) ([join](http://slack-invite.signalk.org/)) or as Github Issues.
 
+#### How do I send data to the server?
+
+[PUT](https://signalk.org/specification/1.4.0/doc/put.html) is for making changes that have some real world consequences, like turning on the anchor light.
+
+Sensor data / new values for something are sent as [delta messages](https://signalk.org/specification/1.4.0/doc/data_model.html#delta-format) over the [WebSocket connection](https://signalk.org/specification/1.4.0/doc/streaming_api.html). The simplest delta is `{"updates":[{"values": [{"path":"a.b", "value":3.14}]}]}`.
+
 #### Where is the server’s log?
 
 On Raspberry Pi the log is at /var/log/syslog .
