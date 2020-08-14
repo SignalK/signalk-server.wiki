@@ -52,7 +52,7 @@ To set-up a socketcan device for NMEA 2000, you run the command: `sudo ip link s
 - [PiCAN 3](http://skpang.co.uk/catalog/pican3-canbus-board-for-raspberry-pi-4-with-3a-smps-rtc-p-1572.html?zenid=6s1fjupcncl6j2d6smrsuoidf7s70g68) - For RPi 4
 - [UDOO Neo](https://www.udoo.org/udoo-neo/) and [UDOO Dual/Quad](https://www.udoo.org/get-started-quaddual/) (using `flexcan`) with a transceiver such as a [SN65HVD230](https://www.waveshare.com/sn65hvd230-can-board.htm) - requires a recompiled `dtoverlay`**
 - [Waveshare RS485 CAN HAT](https://www.waveshare.com/rs485-can-hat.htm) 
-- [RUSOKU TouCAN Marine USB to CAN converter](https://www.rusoku.com/products/toucan-marine) using `SocketCAN` driver 
+- [RUSOKU TouCAN Marine isolated USB to CAN converter](https://www.rusoku.com/products/toucan-marine) using `SocketCAN` driver 
 
 _*Note: PEAK provides SLCAN drivers, but they should not be necessary on Linux. When using SLCAN the CAN adapters shows up as a serial device instead of a socketcan device._
 
