@@ -70,4 +70,33 @@ Go to the "NMEA Server" page on the YDWG and add a new server. Use Network Proto
 Now you can configure an NMEA 2000 connection as "Yacht Devices RAW TCP".
 
 
+### How to add missing units in Instrumentpanel
+
+The metadata are provided by the Signal K schema on the server.
+If they do not appear in the original schema, Instrumentpanel cannot associate the unit (and the conversion) in the widget.
+But you can add the missing units to your `defaults.json` file.
+
+For example, to add the missing unit for the `Raspberry PI Temperature` plugin:
+- Locate your `defaults.json` file
+- Locate `self` key in the json structure
+- Add content below inside the `self` key
+```
+"environment": {
+  "cpu": {
+    "temperature": {
+      "meta": {
+        "description": "Raspberry Pi cpu temperature",
+        "units": "K",
+        "displayName": "CPU temp"
+      }
+    }
+  }
+}
+```
+- Double check your json file with a json validator (if something wrong in your json file, your server will not restart)
+- Verify if unit is present in Signlak Data Browser (Wait at least 30 seconds for the plugin to send data)
+- As Instrumentpanel caches the retrieved units on the server, you must reset the Instrumentpanel's cache
+- In settings, select `Reset settings` then check `Layouts cache` and clic `Reset` button
+
+
 
