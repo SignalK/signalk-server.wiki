@@ -8,7 +8,7 @@ Sensor data / new values for something are sent as [delta messages](https://sign
 
 #### Where is the server’s log?
 
-On Raspberry Pi the log is at /var/log/syslog .
+On Raspberry Pi the log is at /var/log/syslog and under _Server => Server Log_ in the admin webapp.
 
 #### How to disable security? OR I have lost my admin password, what do I do?
 
