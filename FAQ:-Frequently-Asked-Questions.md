@@ -76,7 +76,7 @@ Now you can configure an NMEA 2000 connection as "Yacht Devices RAW TCP".
 The metadata are provided by the Signal K schema on the server.
 If they do not appear in the original schema, server's Data Browser, webapps like InstrumentPanel and mobile apps like WilhelmSK can not retrieve the unit for display and conversions.
 
-You can add the missing units to your `defaults.json` file.
+You can add the missing units to your `defaults.json` file. [The known units are defined in the schema files](https://github.com/SignalK/specification/blob/master/schemas/definitions.json#L87-L270).
 
 For example, to add the missing unit for the `Raspberry PI Temperature` plugin:
 - Locate your `defaults.json` file
