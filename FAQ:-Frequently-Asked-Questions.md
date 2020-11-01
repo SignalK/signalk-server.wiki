@@ -71,7 +71,7 @@ Go to the "NMEA Server" page on the YDWG and add a new server. Use Network Proto
 Now you can configure an NMEA 2000 connection as "Yacht Devices RAW TCP".
 
 
-### How to add missing units
+### How to add missing units and static data
 
 The metadata are provided by the Signal K schema on the server.
 If they do not appear in the original schema, server's Data Browser, webapps like InstrumentPanel and mobile apps like WilhelmSK can not retrieve the unit for display and conversions.
@@ -95,10 +95,13 @@ For example, to add the missing unit for the `Raspberry PI Temperature` plugin:
   }
 }
 ```
-- Double check your json file with a json validator (if something wrong in your json file, your server will not restart)
-- Verify if unit is present in Signlak Data Browser (Wait at least 30 seconds for the plugin to send data)
-- As Instrumentpanel caches the retrieved units on the server, you must reset the Instrumentpanel's cache
-- In settings, select `Reset settings` then check `Layouts cache` and clic `Reset` button
+
+You can also add missing static data, like `environment.depth.transducerToKeel.value` used by the Derived Data plugin, in the same file. Note that static data added in defaults.json is **not visible in the Data Browser** but you can use the `/signalk/v1/api/vessels/self/` http endpoint to verify that the data is where it should.
+
+- Double check your json file with a json validator (if something wrong in your json file, your server will not start)
+- Loading changes requires a server restart
+- Verify if unit is present in Signal K Data Browser (Wait at least 30 seconds for the plugin to send data)
+- As InstrumentPanel caches the retrieved units on the server, you must reset the Instrumentpanel's cache: In settings, select `Reset settings` then check `Layouts cache` and click `Reset` button
 
 
 
