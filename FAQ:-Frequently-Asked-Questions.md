@@ -104,4 +104,14 @@ You can also add missing static data, like `environment.depth.transducerToKeel.v
 - As InstrumentPanel caches the retrieved units on the server, you must reset the Instrumentpanel's cache: In settings, select `Reset settings` then check `Layouts cache` and click `Reset` button
 
 
+### How can I get remote access to Signal K?
+
+* [Signal K Cloud](https://github.com/sbender9/signalk-cloud/blob/master/README.md) - your data will be public
+
+The following solutions provide direct access to your server.
+
+* [ngrok.com](http://ngrok.com)
+* [remote.it](http://remote.it)
+* [ZeroTier](https://www.zerotier.com)
+
 
