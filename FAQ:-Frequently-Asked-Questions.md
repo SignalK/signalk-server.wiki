@@ -6,6 +6,10 @@ Please, feel free to add new entries, if you can include the answer. Questions w
 
 Sensor data / new values for something are sent as [delta messages](https://signalk.org/specification/1.4.0/doc/data_model.html#delta-format) over the [WebSocket connection](https://signalk.org/specification/1.4.0/doc/streaming_api.html). The simplest delta is `{"updates":[{"values": [{"path":"a.b", "value":3.14}]}]}`.
 
+#### How do I output data via a serial connection?
+
+See [Events and Outputting data](https://github.com/SignalK/signalk-server/wiki/Events-and-Outputting-Data).
+
 #### Where is the server’s log?
 
 On Raspberry Pi the log is at /var/log/syslog and under _Server => Server Log_ in the admin webapp.
