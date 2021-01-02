@@ -120,3 +120,13 @@ The following solutions provide direct access to your server.
 * [TailScale](https://tailscale.com/)
 
 
+### How do I develop a plugin or webapp so that I can run it in the server?
+
+Use npm link to link the module you are developing to the server and run the server from a git clone, not as a real install.
+
+```
+$ mkdir work && cd work
+$ git clone git@github.com:SignalK/set-system-time.git && pushd set-system-time && npm link && popd
+$ git clone git@github.com:SignalK/signalk-server.git && pushd signalk-server && npm install && npm lin@signalk/set-system-time
+$ bin/n2k-from-file
+```
