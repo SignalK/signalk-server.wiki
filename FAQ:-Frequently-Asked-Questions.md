@@ -127,6 +127,6 @@ Use npm link to link the module you are developing to the server and run the ser
 ```
 $ mkdir work && cd work
 $ git clone git@github.com:SignalK/set-system-time.git && pushd set-system-time && npm link && popd
-$ git clone git@github.com:SignalK/signalk-server.git && pushd signalk-server && npm install && npm lin@signalk/set-system-time
+$ git clone git@github.com:SignalK/signalk-server.git && pushd signalk-server && npm install && npm link @signalk/set-system-time
 $ bin/n2k-from-file
 ```
