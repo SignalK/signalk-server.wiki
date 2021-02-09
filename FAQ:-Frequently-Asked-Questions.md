@@ -2,9 +2,9 @@ Please, feel free to add new entries, if you can include the answer. Questions w
 
 #### How do I send data to the server?
 
-[PUT](https://signalk.org/specification/1.4.0/doc/put.html) is for making changes that have some real world consequences, like turning on the anchor light.
+[PUT](https://signalk.org/specification/1.5.0/doc/put.html) is for making changes that have some real world consequences, like turning on the anchor light.
 
-Sensor data / new values for something are sent as [delta messages](https://signalk.org/specification/1.4.0/doc/data_model.html#delta-format) over the [WebSocket connection](https://signalk.org/specification/1.4.0/doc/streaming_api.html). The simplest delta is `{"updates":[{"values": [{"path":"a.b", "value":3.14}]}]}`.
+Sensor data / new values for something are sent as [delta messages](https://signalk.org/specification/1.5.0/doc/data_model.html#delta-format) over the [WebSocket connection](https://signalk.org/specification/1.5.0/doc/streaming_api.html). The simplest delta is `{"updates":[{"values": [{"path":"a.b", "value":3.14}]}]}`.
 
 #### How do I output data via a serial connection?
 
