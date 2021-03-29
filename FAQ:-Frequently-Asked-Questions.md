@@ -82,7 +82,7 @@ If they do not appear in the original schema, server's Data Browser, webapps lik
 
 You can add the missing units to your `defaults.json` file. [The known units are defined in the schema files](https://github.com/SignalK/specification/blob/master/schemas/definitions.json#L87-L270).
 
-## If you have a ~/.signalk/baseDeltas.json file
+#### If you have a ~/.signalk/baseDeltas.json file
 
 - If it's a static value, add to the updates section
 - If it's meta, add to the meta section
@@ -130,7 +130,7 @@ You can add the missing units to your `defaults.json` file. [The known units are
 ]
 ```
 
-## If you have a ~/.signalk/defaults.json file
+#### If you have a ~/.signalk/defaults.json file
 
 For example, to add the missing unit for the `Raspberry PI Temperature` plugin:
 - Locate your `defaults.json` file
