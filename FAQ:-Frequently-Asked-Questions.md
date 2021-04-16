@@ -54,6 +54,7 @@ To set-up a socketcan device for NMEA 2000, you run the command: `sudo ip link s
 - [PEAK CANbus products](https://www.peak-system.com/Products.57.0.html?&L=1) - I tested the PCI-e and USB products, but it stands to reason that others would work too*
 - [PiCAN 2 & PiCAN 2 Duo](http://skpang.co.uk/catalog/pican2-canbus-board-for-raspberry-pi-23-p-1475.html) - for RPi 2/3
 - [PiCAN 3](http://skpang.co.uk/catalog/pican3-canbus-board-for-raspberry-pi-4-with-3a-smps-rtc-p-1572.html?zenid=6s1fjupcncl6j2d6smrsuoidf7s70g68) - For RPi 4
+- [PiCAN-M](http://skpang.co.uk/catalog/picanm-with-nmea-0183-and-nmea-2000-connection-3a-smps-p-1599.html) - for RPi 3/4
 - [UDOO Neo](https://www.udoo.org/udoo-neo/) and [UDOO Dual/Quad](https://www.udoo.org/get-started-quaddual/) (using `flexcan`) with a transceiver such as a [SN65HVD230](https://www.waveshare.com/sn65hvd230-can-board.htm) - requires a recompiled `dtoverlay`**
 - [Waveshare RS485 CAN HAT](https://www.waveshare.com/rs485-can-hat.htm) 
 - [RUSOKU TouCAN Marine isolated USB to CAN NMEA2000 converter](https://www.rusoku.com/products/toucan-marine) using `SocketCAN` driver
