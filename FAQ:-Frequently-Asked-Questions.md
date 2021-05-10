@@ -121,7 +121,8 @@ You can add the missing units to your `defaults.json` file. [The known units are
           {
             "path": "environment.cpu.temperature",
             "value": {
-              "units": "K"
+              "units": "K",
+              "timeout": 30
             }
           }
         ]
@@ -144,7 +145,8 @@ For example, to add the missing unit for the `Raspberry PI Temperature` plugin:
       "meta": {
         "description": "Raspberry Pi cpu temperature",
         "units": "K",
-        "displayName": "CPU temp"
+        "displayName": "CPU temp",
+        "timeout": 30
       }
     }
   }
