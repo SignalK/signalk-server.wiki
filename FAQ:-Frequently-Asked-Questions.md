@@ -41,6 +41,7 @@ Node.js Signal K server gateway support is determined by the devices supported b
 - [Actisense NGT-1](https://www.actisense.com/products/ngt-1-nmea-2000-to-pc-interface/)
 - [Digital Yacht iKonvert](https://digitalyacht.co.uk/product/ikonvert-nmea-2000-to-usb/)
 - [Digital Yacht NavLink 2](https://digitalyachtamerica.com/product/navlink2/)
+- [SH-ESP32 with NMEA 2000 USB gateway software](https://hatlabs.fi/sh-esp32-nmea-2000-usb-gateway-tutorial/)
 - [Yacht Devices YDEN-02](https://www.yachtd.com/products/ethernet_gateway.html)
 - [Yacht Devices YDWG-02](https://www.yachtd.com/products/wifi_gateway.html)
 
