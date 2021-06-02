@@ -51,21 +51,28 @@ Socketcan is a Linux kernel extension that publishes a compatible CAN transceive
 
 To set-up a socketcan device for NMEA 2000, you run the command: `sudo ip link set up can0 type can bitrate 250000`. However, that only persists until the next reboot. Consult the internet for instructions for your Linux distro and CAN transceiver on how to configure your system to enable the CAN interface at boot time. 
 
-- [Canable](https://canable.io) - with `candlelight` firmware
+The socketcan devices are divided in two categories: those that have galvanic signal isolation and those that do not. Galvanic isolation is important for removing ground loops and for improving signal noise immunity. Without galvanic isolation, ground loops (like the 50/60 Hz hum in badly designed audio systems) can cause significant voltage potential differences and disrupt the communication signal. Galvanic isolation is a mandatory requirement in both NMEA 2000 and NMEA 0183 specifications and should always be used when connecting to essential navigation equipment.
+
+CAN interface devices with galvanic isolation, in alphabetical order:
+
+- [CANable Pro](https://canable.io) - with `candlelight` firmware
 - [PEAK CANbus products](https://www.peak-system.com/Products.57.0.html?&L=1) - I tested the PCI-e and USB products, but it stands to reason that others would work too*
-- [PiCAN 2 & PiCAN 2 Duo](http://skpang.co.uk/catalog/pican2-canbus-board-for-raspberry-pi-23-p-1475.html) - for RPi 2/3
-- [PiCAN 3](http://skpang.co.uk/catalog/pican3-canbus-board-for-raspberry-pi-4-with-3a-smps-rtc-p-1572.html?zenid=6s1fjupcncl6j2d6smrsuoidf7s70g68) - For RPi 4
-- [PiCAN-M](http://skpang.co.uk/catalog/picanm-with-nmea-0183-and-nmea-2000-connection-3a-smps-p-1599.html) - for RPi 3/4
-- [UDOO Neo](https://www.udoo.org/udoo-neo/) and [UDOO Dual/Quad](https://www.udoo.org/get-started-quaddual/) (using `flexcan`) with a transceiver such as a [SN65HVD230](https://www.waveshare.com/sn65hvd230-can-board.htm) - requires a recompiled `dtoverlay`**
-- [Waveshare RS485 CAN HAT](https://www.waveshare.com/rs485-can-hat.htm) 
 - [RUSOKU TouCAN Marine isolated USB to CAN NMEA2000 converter](https://www.rusoku.com/products/toucan-marine) using `SocketCAN` driver
-- [MCS (Marine Control Server): base board for Raspberry Pi with CAN, NMEA0183, 1-wire and I2C connectivity and 8-28V power](https://www.gedad.de/2020/09/20/gedad-mcs-update-to-1-5/)
+- [Sailor Hat for Raspberry Pi](https://hatlabs.fi/product/sh-rpi/)
+- [Waveshare 2-Channel Isolated CAN Expansion HaT](https://www.waveshare.com/2-ch-can-hat.htm)
 
 _*Note: PEAK provides SLCAN drivers, but they should not be necessary on Linux. When using SLCAN the CAN adapters shows up as a serial device instead of a socketcan device._
 
-_**Note: UDOO is a full-fledged SBC, which can run Node.js Signal K server_
+CAN interface devices without galvanic isolation, in alphabetical order:
 
-Keep in mind that this list is incomplete. Most other socketcan-compatible boards and chips will work, but have not been tested yet. Just keep in mind that you, preferably, want a opto-isolated solution. 
+- [CANable](https://canable.io) - with `candlelight` firmware
+- [MCS (Marine Control Server): base board for Raspberry Pi with CAN, NMEA0183, 1-wire and I2C connectivity and 8-28V power](https://www.gedad.de/2020/09/20/gedad-mcs-update-to-1-5/)
+- [PiCAN 2 & PiCAN 2 Duo](http://skpang.co.uk/catalog/pican2-canbus-board-for-raspberry-pi-23-p-1475.html) - for RPi 2/3
+- [PiCAN 3](http://skpang.co.uk/catalog/pican3-canbus-board-for-raspberry-pi-4-with-3a-smps-rtc-p-1572.html?zenid=6s1fjupcncl6j2d6smrsuoidf7s70g68) - For RPi 4
+- [PiCAN-M](http://skpang.co.uk/catalog/picanm-with-nmea-0183-and-nmea-2000-connection-3a-smps-p-1599.html) - for RPi 3/4
+- [Waveshare RS485 CAN HAT](https://www.waveshare.com/rs485-can-hat.htm) 
+
+These lists are incomplete. Most other socketcan-compatible boards and chips will work, but have not been tested yet.
 
 Are you using a CAN transceiver not on this list? Please add!
 
