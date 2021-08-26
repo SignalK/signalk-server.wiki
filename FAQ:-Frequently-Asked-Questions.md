@@ -77,11 +77,13 @@ These lists are incomplete. Most other socketcan-compatible boards and chips wil
 Are you using a CAN transceiver not on this list? Please add!
 
 
-### How do I configure a YDWG-02 as a NMEA 2000 source?
+### How do I configure a [Yacht Devices Wi-Fi Gateway](https://www.yachtd.com/products/) as a NMEA 2000 source?
 
-Go to the "NMEA Server" page on the YDWG and add a new server. Use Network Protocol `TCP`, Data Protocol `RAW`, Port `1457` and Direction `BOTH`.
+Go to the "NMEA Server" page on the YD gateway and add a new server. Use Network Protocol `TCP`, Data Protocol `RAW`, Port `1457` and Direction `BOTH`.
 
-Now you can configure an NMEA 2000 connection as "Yacht Devices RAW TCP".
+Now you can configure, at the Signal K server, a NMEA 2000 connection as "Yacht Devices RAW TCP(canboatjs)".
+
+Tested with YDWG-02, YDNR-02
 
 
 ### How to add missing units and static data
