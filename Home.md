@@ -1,1 +1,2 @@
-[FAQ](https://github.com/SignalK/signalk-server-node/wiki/FAQ:-Frequently-Asked-Questions)
+- [FAQ](https://github.com/SignalK/signalk-server-node/wiki/FAQ:-Frequently-Asked-Questions)
+- [Updating to Node 16](https://github.com/SignalK/signalk-server/wiki/Updating-to-Node.js-16)
