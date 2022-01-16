@@ -15,8 +15,7 @@ The corrections are being implemented...
 ### Plugin details
 
 - Node-RED: starting with v2.12.0 uses Node-RED v2 that is no longer supported on Node 10
-- signalk-to-nmea2000@2.13.0: WARN EBADENGINE Unsupported engine { npm WARN EBADENGINE package: 'signalk-to-nmea2000@2.13.0', npm WARN EBADENGINE required: { node: '10' }, npm WARN EBADENGINE current: { node: 'v16.13.2', npm: '8.1.2' }  
-Fixed in progress 
+- signalk-to-nmea2000@2.13.0: work with Node 16 even with the following message `WARN EBADENGINE Unsupported engine { npm WARN EBADENGINE package: 'signalk-to-nmea2000@2.13.0', npm WARN EBADENGINE required: { node: '10' }, npm WARN EBADENGINE current: { node: 'v16.13.2', npm: '8.1.2' }`  
 
 ### How to update Node under Raspberry OS
 
