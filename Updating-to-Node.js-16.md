@@ -3,7 +3,10 @@ Starting with Signal K server version 1.41.0 (in beta when writing this) the rec
 While the server proper still works as of 1/2022 with Node 10 we recommend updating to Node 16. Node version update requires reinstalling the server and the plugins that have dependencies with native extensions need to be reinstalled to be compatible with a newer Node major version.  
 
 ### After upgrading to Node 16  
-Some warnings appear, the messages below do not prevent the server from working properly.  
+Under Linux, depending on the migration method, the location of the `node` binary may change. It can be located at `/usr/bin/node` or `/usr/local/bin/node` and sometimes both.  
+Check the contents of the PATH variable and which version of `node` it will use first. If possible clean it up so that you only have one.  
+
+If some warnings appear during the Signal K server update, the messages below do not prevent the server from working properly.  
 The corrections are being implemented...  
 
 - npm WARN deprecated querystring@0.2.0: The querystring API is considered Legacy. new code should use the URLSearchParams API instead.
