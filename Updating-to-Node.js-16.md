@@ -33,9 +33,11 @@ There will be some warnings shown but no errors should occur.
 
 In a browser use the SK Dashboard to check if it's working. In the box "Connection & Plugin Status" below column "Last Error" red text will report an error.
 
-## Correct errors
+### Correct errors
 Probably some plugin errors will occur and they are due to the Node upgrade. These plugins must be reinstalled.
 The plugin with the error will not be visible in the "Appstore => Installed" so we have to uninstall manually.
+
+**Uninstall example**. 
 
 As an example the `@signalk/charts-plugin` will stop working due to a SQL change i Node 16. So to uninstall this plugin position yourself in the `.signalk` directory with `cd ~/.signalk` and then command
 
@@ -43,6 +45,17 @@ As an example the `@signalk/charts-plugin` will stop working due to a SQL change
 
 and then reinstall the plugin again from the Appstore.
 
+**Serial ports**. 
+
+Other plugins that will fail are the ones using serial ports for example `@signalk/vedirect-serial-usb`
+
+**@signalk/signalk-node-red**. 
+
+If you are using Node-Red please update to the latest version and be aware of that nodes that use serial ports have to be reinstalled/upgraded. As an example the node `node-red-node-serialport`.
+
+**Other errors**. 
+
+It could also be that the failed plugin is not updated to use Node 16 and therefore you have to contact the developer. In Appstore at every plugin line there is "I" which you can click on. This will take to the NPM website and at the right you will find "Repository". Click on that link and at Github create an issue.
 
 ### After upgrading to Node 16  
 Under Linux, depending on the migration method, the location of the `node` binary may change. It can be located at `/usr/bin/node` or `/usr/local/bin/node` and sometimes both.  
