@@ -28,7 +28,7 @@ which will report, something like, `v16.13.2, 8.3.1` which are the versions of "
 
 As said, the SK server, now is in beta so issue the command
 
-    sudo npm install -g signalk-server@1.41.0-beta.3
+    sudo npm install -g signalk-server@1.41.0-beta.4
 
 There will be some warnings shown but no errors should occur.
 
