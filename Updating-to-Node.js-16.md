@@ -7,8 +7,6 @@ The best way to upgrade, to Node.js 16, is to start from scratch with a new OS a
 
 If using a Raspberry Pi(RPi) please use Buster OS ! The newest OS, Bullseye, is not fully tested.
 
-### Issues found
-Moving to debug@4.3.0 created some issues. Work [in progress](https://github.com/SignalK/signalk-server/pull/1375). 
 
 ### Backup
 It's highly recommended that you have a backup. [This blogpost](https://pysselilivet.blogspot.com/2017/11/rpi-clone-raspberry-boot-disk.html) describes how to create a bootable copy of your existing installation. The method can also be used to create a bootable SSD or USB drive.
