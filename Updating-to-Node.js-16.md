@@ -24,9 +24,9 @@ Use the following command to check the install
 
 which will report, something like, `v16.13.2, 8.3.1` which are the versions of "node" and "npm"
 
-The SK server is updated via SK dashboard or issue the command
+The SK server is updated via [SK dashboard ](https://github.com/SignalK/signalk-server/blob/master/raspberry_pi_installation.md#update-signal-k-node-server) or issue the command
 
-    sudo npm install -g signalk-server@1.41.0
+    sudo npm install -g signalk-server
 
 There will be some warnings shown but no errors should occur.
 
