@@ -54,6 +54,12 @@ Other plugins that will fail are the ones using serial ports for example `@signa
 
 If you are using Node-Red please update to the latest version and be aware of that nodes that use serial ports have to be reinstalled/upgraded. As an example the node `node-red-node-serialport`.
 
+**node' was compiled against a different Node.js version**
+
+In some cases reinstalling the plugins didn't work and the above error was shown. [Please test with rename](https://signalk-dev.slack.com/archives/C02EMP1RF/p1643137199585719?thread_ts=1643053841.106100&cid=C02EMP1RF) `/home/pi/.signalk/node_modules/` and then run `npm install` in `/home/pi/.signalk/`.
+
+This will install all the plugins, and their dependencies, in `/home/pi/.signalk/package.json`.
+
 **Other errors**. 
 
 It could also be that the failed plugin is not updated to use Node 16 and therefore you have to contact the developer. In Appstore at every plugin line there is "I" which you can click on. This will take to the NPM website and at the right you will find "Repository". Click on that link and at Github create an issue.
