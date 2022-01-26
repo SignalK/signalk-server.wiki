@@ -14,6 +14,7 @@ It's highly recommended that you have a backup. [This blogpost](https://pysselil
 ### How to update Node and SK under Raspberry OS
 In a terminal/ssh session issue the following
 
+    sudo apt update
     curl -sL https://deb.nodesource.com/setup_16.x | sudo -E bash -
     sudo apt-get install -y nodejs
     sudo npm install -g npm@latest
