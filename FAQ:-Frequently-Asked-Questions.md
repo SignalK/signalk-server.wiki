@@ -182,6 +182,46 @@ The following solutions provide direct access to your server.
 * [ZeroTier](https://www.zerotier.com)
 * [TailScale](https://tailscale.com/)
 
+### [systemctl] How to add ENV variable  
+https://www.freedesktop.org/software/systemd/man/systemd.service.html#Command%20lines  
+see the example below for the variable PORT  
+
+### [systemctl] How to change the server listen port (e.g. 3000 to 3030)  
+edit `/etc/systemd/system/signalk.service`  
+add: `Environment=PORT=3030` in `[service]` section  
+  
+edit `/etc/systemd/system/signalk.socket`  
+change: `ListenStream=3030` in `[Socket]` section  
+  
+then run:  
+`sudo systemctl daemon-reload`  
+`sudo systemctl restart signalk`  
+  
+### How to expose signalk through a nginx proxy
+```
+server {
+  root /var/www/<site>/html;
+  index index.html index.htm index.nginx-debian.html;
+
+  server_name <site> www.<site>;
+
+  location / {
+    proxy_pass http://localhost:3000;
+    proxy_set_header Host $host;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+  }
+
+  listen [::]:443 ssl ipv6only=on; # managed by Certbot
+  listen 443 ssl; # managed by Certbot
+  ssl_certificate /etc/letsencrypt/live/<site>/fullchain.pem; # managed by Certbot
+  ssl_certificate_key /etc/letsencrypt/live/<site>/privkey.pem; # managed by Certbot
+  include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+  ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
+```
+https://www.nginx.com/blog/websocket-nginx/
+
 
 ### How do I develop a plugin or webapp so that I can run it in the server?
 
