@@ -2,7 +2,7 @@ Please, feel free to add new entries, if you can include the answer. Questions w
 
 #### How do I send data to the server?
 
-[PUT](https://signalk.org/specification/1.5.0/doc/put.html) is for making changes that have some real world consequences, like turning on the anchor light.
+[PUT](https://signalk.org/specification/1.5.0/doc/put.html) is for making changes that have some real world consequences, like turning on the anchor light. For PUT requests to work there must be a PUT handler registered for the path in question, that carries out the action, like turning the light on or off. There are also plugins that interface with external systems, like [NMEA 2000 controlled switches](https://www.npmjs.com/package/signalk-n2k-switching), that register corresponding PUT handlers.
 
 Sensor data / new values for something are sent as [delta messages](https://signalk.org/specification/1.5.0/doc/data_model.html#delta-format) over the [WebSocket connection](https://signalk.org/specification/1.5.0/doc/streaming_api.html). The simplest delta is `{"updates":[{"values": [{"path":"a.b", "value":3.14}]}]}`.
 
