@@ -233,3 +233,12 @@ $ git clone git@github.com:SignalK/set-system-time.git && pushd set-system-time 
 $ git clone git@github.com:SignalK/signalk-server.git && pushd signalk-server && npm install && npm link @signalk/set-system-time
 $ bin/n2k-from-file
 ```
+
+### Server update not updating the server version
+
+Symptoms: server update proceeds without errors, but after restart the server is still running the previous version.
+
+The reason is that a Node.js update has changed the location of global `node_modules` directory. The server startup script is pointing to the old location but server update installs the new version in the new location. 
+
+You can check if you have both `/usr/lib/node_modules` and `/usr/local/lib/node_modules` directories and which one `$HOME/.signalk/signalk-server` is using. Change it to use `/usr/local/lib/node_modules` and restart the server from the admin UI or with `sudo systemctl restart signalk.service`.
+
