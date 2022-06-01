@@ -14,7 +14,7 @@ The new API endpoints are mounted under `/signalk/v2/api` so they can coexist wi
 They are defined as OpenApi documents.
 
 ## Breaking Changes
----
+
 
 The introduction of the new APIs has triggered a review of path definitions and some changes have resulted. 
 
@@ -24,7 +24,7 @@ Details of breaking changes will be provided in each of the following sections.
 
 
 ## Course API
----
+
 
 The Course API provides HTTP endpoints course operations which populate values under the new path
 `/signalk/v2/api/vessels/self/navigation/course`.
@@ -130,7 +130,7 @@ As well as calculating values it raises the following notifications:
 
 
 ## Resources API
----
+
 
 The Resources API provides HTTP endpoints for creating, updating and deleting resources (e.g. waypoints, routes, etc.) under the path `/signalk/v2/api/resources`. It also defines an interface to pass the data to plugins registered as "resource providers" to store and retrieve resources. Delegating the storage of resource data in this way facilitates the ability to use a storage type most suitable for the implementation.
 
