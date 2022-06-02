@@ -56,7 +56,7 @@ The Course API has consolidated all operations and calculated course values unde
 Current course details are set using either the `activeRoute` (navigate a route) or `destination` (navigate to a position) API operations.
 
 _Example: Navigate to specified location_
-```JSON
+```
 HTTP PUT "/signalk/v2/api/vessels/self/navigation/course/destination" {
     "position": {
         "latitude": 65.4567,
@@ -69,10 +69,9 @@ This operation will set values for `startTime`, `nextPoint.Position`, `nextPoint
 
 These course details can be retrieved using `HTTP GET "/signalk/v2/api/vessels/self/navigation/course"` which returns all relevant information about the active route / destination.
 
-```JSON
+```
 {
-	"startTime":  "2022-04-22T05:02:56.484Z"
-	},
+	"startTime":  "2022-04-22T05:02:56.484Z",
 	"activeRoute": {
 		"href":  null,
 		"pointIndex":  null,
@@ -84,7 +83,7 @@ These course details can be retrieved using `HTTP GET "/signalk/v2/api/vessels/s
 		"position": {
 			"latitude": 65.4567,
 			"longitude": 3.3452
-        }
+                }
 		"type": "Location",
 		"arrivalCircle": ...    // value is unchanged
 	},
@@ -92,7 +91,7 @@ These course details can be retrieved using `HTTP GET "/signalk/v2/api/vessels/s
 		"position": {   // vessel position when destination was set.
 			"latitude": 65.0,
 			"longitude": 3.754
-        },
+                 },
 		"type": "VesselPosition"
 	}
 }
@@ -102,7 +101,7 @@ Calculated data relating to the active course are available at the path `/signal
 
 ```
 {
-	"calcMethod":  "..",
+    "calcMethod":  "..",
     "bearingTrackTrue":  ...
     "bearingTrackMagnetic":  ...,
     "crossTrackError":  ...,
@@ -186,7 +185,7 @@ For example, a course is activated the `navigation.course.previousPoint.position
 ```JSON
 {
     "path": "navigation.course.previousPoint.position",
-	"value": {
+    "value": {
         "latitude": 65.0,
         "longitude": 3.754
     }
@@ -196,11 +195,11 @@ and not values sent separately.
 ```JSON
 {
     "path": "navigation.course.previousPoint.position.latitude",
-	"value": 65.0,
+    "value": 65.0,
 },
 {
     "path": "navigation.course.previousPoint.position.longitude",
-	"value": 3.754
+    "value": 3.754
 }
 ```
 
