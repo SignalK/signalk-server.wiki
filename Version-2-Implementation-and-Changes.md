@@ -159,7 +159,7 @@ The Resources API has updated the definition of the following resources:
 ### Known Issues
 
 The following plugins have been identified as requiring an update to support v2:
-- **@signalk/charts-plugin** 
+- **@signalk/charts-plugin** ([PR #20](https://github.com/SignalK/charts-plugin/pull/20))
 - **sk-resources-fs** (deprecated - use `@signalk/resources-provider` instead)
 - **ca-reports** 
 
