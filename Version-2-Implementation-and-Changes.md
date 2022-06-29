@@ -46,6 +46,8 @@ Applications and plugins that reference these paths should use the equivalent pa
 The following plugins have been identified as requiring an update to work with v2:
 - **@signalk/signalk-to-nmea0183** ([PR #91](https://github.com/SignalK/signalk-to-nmea0183/pull/91))
 - **@signalk/signalk-to-nmea2000** ([PR #63](https://github.com/SignalK/signalk-to-nmea2000/pull/63))
+- **@signalk/n2k-signalk** ([PR #247](https://github.com/SignalK/n2k-signalk/pull/247))
+
 - **signalk-derived-data** (navigation calculations can be replaced by use of new `@signalk/course-provider` plugin)
 - **freeboard-sk-helper** (remove `arrivalCircleEntered` notification generation)
 
@@ -60,7 +62,7 @@ _Example: Navigate to specified location_
 HTTP PUT "/signalk/v2/api/vessels/self/navigation/course/destination" {
     "position": {
         "latitude": 65.4567,
-		"longitude": 3.3452
+	"longitude": 3.3452
     }
 }
 ```
@@ -73,26 +75,28 @@ These course details can be retrieved using `HTTP GET "/signalk/v2/api/vessels/s
 {
 	"startTime":  "2022-04-22T05:02:56.484Z",
 	"activeRoute": {
-		"href":  null,
-		"pointIndex":  null,
-		"pointTotal":  null,
-		"reverse": null
+            "href":  null,
+	    "pointIndex":  null,
+	    "pointTotal":  null,
+	    "reverse": null,
+            "name": null,
+            "waypoints": null
 	},
 	"nextPoint": {
-		"href": null,
-		"position": {
-			"latitude": 65.4567,
-			"longitude": 3.3452
-                }
-		"type": "Location",
-		"arrivalCircle": ...    // value is unchanged
+	    "href": null,
+	    "position": {
+		"latitude": 65.4567,
+		"longitude": 3.3452
+            }
+	    "type": "Location",
+	    "arrivalCircle": ...    // value is unchanged
 	},
 	"previousPoint": {
-		"position": {   // vessel position when destination was set.
-			"latitude": 65.0,
-			"longitude": 3.754
-                 },
-		"type": "VesselPosition"
+	    "position": {   // vessel position when destination was set.
+		"latitude": 65.0,
+		"longitude": 3.754
+             },
+	    "type": "VesselPosition"
 	}
 }
 ```
@@ -111,8 +115,8 @@ Calculated data relating to the active course are available at the path `/signal
     "velocityMadeGood":  ...,
     "timeToGo":  ...,
     "estimatedTimeOfArrival":  ...,
-	"previousPoint": {
-		"distance":  ...
+    "previousPoint": {
+        "distance":  ...
     }
 }
 
