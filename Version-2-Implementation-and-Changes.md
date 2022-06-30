@@ -49,7 +49,7 @@ The following plugins have been identified as requiring an update to work with v
 - **@signalk/n2k-signalk** ([PR #247](https://github.com/SignalK/n2k-signalk/pull/247))
 
 - **signalk-derived-data** (navigation calculations can be replaced by use of new `@signalk/course-provider` plugin)
-- **freeboard-sk-helper** (remove `arrivalCircleEntered` notification generation)
+- **freeboard-sk-helper** (v2 update: `npm i freeboard-sk-helper@beta`)
 
 ---
 
