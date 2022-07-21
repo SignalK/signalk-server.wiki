@@ -35,6 +35,11 @@ There will be some warnings shown but no errors should occur.
 
 In a browser use the SK Dashboard to check if it's working. In the box "Connection & Plugin Status" below column "Last Error" red text will report an error.
 
+### Easy way: wipe & reinstall plugins
+
+- delete or rename ~/.signalk/node_modules so that all previous plugin code is not accessible
+- run `npm install` in `~/.signalk/` to reinstall all plugins
+
 ### Correct errors
 Probably some plugin errors will occur and they are due to the Node upgrade. These plugins must be reinstalled.
 The plugin with the error will not be visible in the "Appstore => Installed" so we have to uninstall manually.
