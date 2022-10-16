@@ -1,20 +1,20 @@
 Please, feel free to add new entries, if you can include the answer. Questions without answers in [Signal K Slack](https://app.slack.com/client/T02ENM6QA/C02ENM6QJ) ([join](http://slack-invite.signalk.org/)) or as Github Issues.
 
-#### How do I send data to the server?
+### How do I send data to the server?
 
 [PUT](https://signalk.org/specification/1.5.0/doc/put.html) is for making changes that have some real world consequences, like turning on the anchor light. For PUT requests to work there must be a PUT handler registered for the path in question, that carries out the action, like turning the light on or off. There are also plugins that interface with external systems, like [NMEA 2000 controlled switches](https://www.npmjs.com/package/signalk-n2k-switching), that register corresponding PUT handlers.
 
 Sensor data / new values for something are sent as [delta messages](https://signalk.org/specification/1.5.0/doc/data_model.html#delta-format) over the [WebSocket connection](https://signalk.org/specification/1.5.0/doc/streaming_api.html). The simplest delta is `{"updates":[{"values": [{"path":"a.b", "value":3.14}]}]}`.
 
-#### How do I output data via a serial connection?
+### How do I output data via a serial connection?
 
 See [Events and Outputting data](https://github.com/SignalK/signalk-server/wiki/Events-and-Outputting-Data).
 
-#### Where is the server’s log?
+### Where is the server’s log?
 
 On Raspberry Pi the log is at /var/log/syslog and under _Server => Server Log_ in the admin webapp.
 
-#### How to disable security? OR I have lost my admin password, what do I do?
+### How to disable security? OR I have lost my admin password, what do I do?
 
 Remove this section from your settings.json (that is usually located at $HOME/.signalk/settings.json)
 ```
@@ -25,12 +25,12 @@ Remove this section from your settings.json (that is usually located at $HOME/.s
 
 If your server is started with `--securityenabled` argument you need to remove that to disable security.
 
-#### WebSocket connections are being dropped and syslog shows "Send buffer overflow, terminating connection"
+### WebSocket connections are being dropped and syslog shows "Send buffer overflow, terminating connection"
 
 Some WebSocket client connects with a url that causes the server to send it data continuously, but the client never reads the data. The outgoing buffer on the server grows and eventually the server cuts the connection to safeguard its wellbeing. The client should connect with `subscribe=none` query parameter, if it does not care for the data stream.
 
 
-#### How do I integrate with NMEA2000 (CAN bus)?
+### How do I integrate with NMEA2000 (CAN bus)?
 
 Receiving NMEA2000 data requires a [CAN bus](https://en.wikipedia.org/wiki/CAN_bus) transceiver to be connected to your system. There is a multitude of chips, devices, HATs, adapters and other solutions out there that roughly be divided into two categories: NMEA 2000 Gateways and Socketcan-compatible hardware. The Node.js Signal K server supports **all** socketcan-compatible hardware (some are well tested by other community members, others less so) and a few NMEA 2000 gateways.
 
@@ -77,7 +77,7 @@ These lists are incomplete. Most other socketcan-compatible boards and chips wil
 Are you using a CAN transceiver not on this list? Please add!
 
 
-### How do I configure a [Yacht Devices Wi-Fi Gateway](https://www.yachtd.com/products/) as a NMEA 2000 source?
+#### How do I configure a [Yacht Devices Wi-Fi Gateway](https://www.yachtd.com/products/) as a NMEA 2000 source?
 
 Go to the "NMEA Server" page on the YD gateway and add a new server. Use Network Protocol `TCP`, Data Protocol `RAW`, Port `1457` and Direction `BOTH`.
 
