@@ -86,7 +86,7 @@ Now you can configure, at the Signal K server, a NMEA 2000 connection as "Yacht 
 Tested with YDWG-02, YDNR-02
 
 
-### How to add missing units and static data
+### How to add missing units and static data (e.g.: displayName)
 
 The metadata are provided by the Signal K schema on the server.
 If they do not appear in the original schema, server's Data Browser, webapps like InstrumentPanel and mobile apps like WilhelmSK can not retrieve the unit for display and conversions.
@@ -95,8 +95,8 @@ You can add the missing units to your `defaults.json` file. [The known units are
 
 #### If you have a ~/.signalk/baseDeltas.json file
 
-- If it's a static value, add to the updates section
-- If it's meta, add to the meta section
+- If it's a static value, add to the updates/values section
+- If it's a meta data (units, displayName,...), add to the updates/meta section
 
 ```
 [
@@ -132,6 +132,7 @@ You can add the missing units to your `defaults.json` file. [The known units are
             "path": "environment.cpu.temperature",
             "value": {
               "units": "K",
+              "displayName": "CPU temp",
               "timeout": 30
             }
           }
@@ -168,7 +169,6 @@ You can also add missing static data, like `environment.depth.transducerToKeel.v
 - Double check your json file with a json validator (if something wrong in your json file, your server will not start)
 - Loading changes requires a server restart
 - Verify if unit is present in Signal K Data Browser (Wait at least 30 seconds for the plugin to send data)
-- As InstrumentPanel caches the retrieved units on the server, you must reset the Instrumentpanel's cache: In settings, select `Reset settings` then check `Layouts cache` and click `Reset` button
 
 
 ### How can I get remote access to Signal K?
