@@ -91,12 +91,18 @@ Tested with YDWG-02, YDNR-02
 The metadata are provided by the Signal K schema on the server.
 If they do not appear in the original schema, server's Data Browser, webapps like InstrumentPanel and mobile apps like WilhelmSK can not retrieve the unit for display and conversions.
 
-You can add the missing units to your `defaults.json` file. [The known units are defined in the schema files](https://github.com/SignalK/specification/blob/master/schemas/definitions.json#L87-L270).
+You can add the missing units to your `baseDeltas.json` file. [The known units are defined in the schema files](https://github.com/SignalK/specification/blob/master/schemas/definitions.json#L87-L270).  
+If you don't have a `baseDeltas.json` file, please update your SignalK server version, it is too old and not supported anymore.
 
-#### If you have a ~/.signalk/baseDeltas.json file
 
-- If it's a static value, add to the updates/values section
-- If it's a meta data (units, displayName,...), add to the updates/meta section
+Locate the `~/.signalk/baseDeltas.json` file
+
+- Add your static value inside the updates/values section
+- Add your metadata (units, displayName,...) inside the updates/meta section
+
+In the example below, we will add :
+- A static value `-0.191986` in the `navigation.magneticVariation` path
+- Some metadata value (units, displayName, description, ...) in the `environment.cpu.temperature`
 
 ```
 [
@@ -131,6 +137,7 @@ You can add the missing units to your `defaults.json` file. [The known units are
           {
             "path": "environment.cpu.temperature",
             "value": {
+              "description": "Raspberry Pi cpu temperature",
               "units": "K",
               "displayName": "CPU temp",
               "timeout": 30
@@ -143,30 +150,9 @@ You can add the missing units to your `defaults.json` file. [The known units are
 ]
 ```
 
-#### If you have a ~/.signalk/defaults.json file
+You can also add other missing static data, like `environment.depth.transducerToKeel` used by the Derived Data plugin, in the same file.
 
-For example, to add the missing unit for the `Raspberry PI Temperature` plugin:
-- Locate your `defaults.json` file
-- Locate `self` key in the json structure
-- Add content below inside the `self` key
-```
-"environment": {
-  "cpu": {
-    "temperature": {
-      "meta": {
-        "description": "Raspberry Pi cpu temperature",
-        "units": "K",
-        "displayName": "CPU temp",
-        "timeout": 30
-      }
-    }
-  }
-}
-```
-
-You can also add missing static data, like `environment.depth.transducerToKeel.value` used by the Derived Data plugin, in the same file. Note that static data added in defaults.json is **not visible in the Data Browser** but you can use the `/signalk/v1/api/vessels/self/` http endpoint to verify that the data is where it should.
-
-- Double check your json file with a json validator (if something wrong in your json file, your server will not start)
+- Double check your json file content with a json validator
 - Loading changes requires a server restart
 - Verify if unit is present in Signal K Data Browser (Wait at least 30 seconds for the plugin to send data)
 
