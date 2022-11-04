@@ -1,7 +1,7 @@
 # Signal K Server Version 2 Implementation
 
 
-[PR#1381](https://github.com/SignalK/signalk-server/pull/1381) build of Signal K server introduces some significant changes on the journey towards version 2 of the specification.
+[PR#1477](https://github.com/SignalK/signalk-server/pull/1381) build of Signal K server introduces some significant changes on the journey towards version 2 of the specification.
 
 Signal K v1 defined a Common Data Model which resulted in the full data model schema providing a hierarchy of paths in which values are held. These paths are available to be populated by any device, sensor or client and relied on these to correctly maintain the values in a group of related paths.
 
