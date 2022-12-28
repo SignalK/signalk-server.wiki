@@ -164,8 +164,31 @@ and not values sent separately.
 }
 ```
 
-## Deprecating v1 paths
+## Deprecatiions:
 
+## Resource IDs prefix
+
+The version 1 specification defined defined resource Ids with the following format `urn:mrn:signalk:uuid:<UUIDv4>`.
+
+_e.g. `urn:mrn:signalk:uuid:18592f80-3425-43c2-937b-0be64b6be68c`_
+
+Version 2 has dropped the use the prefix and are now just a uuidv4 value.
+
+_e.g. `18592f80-3425-43c2-937b-0be64b6be68c`_
+
+This format should be used for both accessing a resource _e.g. `/signalk/v1/api/resources/waypoints/18592f80-3425-43c2-937b-0be64b6be68c`_ as well as value for the `href` attribute.
+
+_Example:_
+```
+{
+   "name": "...",
+   "descripton": "...",
+   "href": "/resources/waypoints/18592f80-3425-43c2-937b-0be64b6be68c",
+   ...
+}
+```
+
+## v1 paths
 
 The introduction of the new APIs has resulted in the opportunity to deprecate some paths. 
 
