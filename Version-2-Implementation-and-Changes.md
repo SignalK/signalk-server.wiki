@@ -142,26 +142,39 @@ This may change with future implementations of the v2 API and therefore should n
 ### Stream updates
 ---
 
-The current v2 implementation emits values in the deltas that are object valued. 
-For example, a course is activated the `navigation.course.previousPoint.position` value is a object 
+The v2 implementation emits values in the deltas that are object valued. 
+For example, a course is activated and deltas will be emitted for `navigation.course.previousPoint`, `navigation.course.nextPoint` and `navigation.course.activeRoute` where the value is an object. 
+
+_e.g. `navigation.course.previousPoint`_
 ```JSON
 {
-    "path": "navigation.course.previousPoint.position",
+    "path": "navigation.course.previousPoint",
     "value": {
-        "latitude": 65.0,
-        "longitude": 3.754
+        "position": {
+           "latitude": 65.0,
+           "longitude": 3.754
+        },
+        "type": "Location",
+        "href": null
     }
 }
 ```
 and not values sent separately. 
 ```JSON
 {
-    "path": "navigation.course.previousPoint.position.latitude",
-    "value": 65.0,
+    "path": "navigation.course.previousPoint.type",
+    "value": "Location"
 },
 {
-    "path": "navigation.course.previousPoint.position.longitude",
-    "value": 3.754
+    "path": "navigation.course.previousPoint.href",
+    "value": null
+},
+{
+    "path": "navigation.course.previousPoint.position",
+    "value": {
+        "latitude": 65.0,
+        "longitude": 3.754
+    }
 }
 ```
 
@@ -221,7 +234,7 @@ The following plugins have been identified as requiring an update to use v2:
 
 The Resources API has updated the definition of the following resources:
 - `routes`: removed the `start`, `end` properties.
-- `waypoints`: removed `position` attribute, added `name` and `description` attributes.
+- `waypoints`: removed `position` attribute, added `name`, `description` and `type` attributes.
 - `regions`: removed `geohash` attribute, added `name` and `description` properties.
 - `notes`: removed `geohash` and `region` attributes, added `href` and `properties` attributes.
 - `charts`: There has been a significant changes to include support for WMS, WMTS and TileJSON sources. Please see the [Resources API definition](https://github.com/SignalK/signalk-server/blob/resources_course_api/src/api/resources/openApi.json) for details.
