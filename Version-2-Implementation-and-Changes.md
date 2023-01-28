@@ -51,6 +51,8 @@ These course details can be retrieved using `HTTP GET "/signalk/v2/api/vessels/s
 ```
 {
 	"startTime":  "2022-04-22T05:02:56.484Z",
+        "targetArrivalTime": "2022-04-22T15:02:56.484Z",
+	"arrivalCircle": 2000
 	"activeRoute": {
             "href":  null,
 	    "pointIndex":  null,
@@ -65,8 +67,7 @@ These course details can be retrieved using `HTTP GET "/signalk/v2/api/vessels/s
 		"latitude": 65.4567,
 		"longitude": 3.3452
             }
-	    "type": "Location",
-	    "arrivalCircle": ...    // value is unchanged
+	    "type": "Location"
 	},
 	"previousPoint": {
 	    "position": {   // vessel position when destination was set.
