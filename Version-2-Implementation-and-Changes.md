@@ -13,7 +13,7 @@ The new API endpoints are mounted under `/signalk/v2/api` so they can coexist wi
 
 They are defined as OpenApi documents.
 
-#### This PR allows v1 and v2 paths to co-exist to ensure backwards compatibility.
+#### The work has ensured that the v1 and v2 paths co-exist to maintain backwards compatibility.
 
 ## Course API
 
@@ -116,7 +116,7 @@ As well as calculating values it raises the following notifications:
 
 The Resources API provides HTTP endpoints for creating, updating and deleting resources (e.g. waypoints, routes, etc.) under the path `/signalk/v2/api/resources`. It also defines an interface to pass the data to plugins registered as "resource providers" to store and retrieve resources. Delegating the storage of resource data in this way facilitates the ability to use a storage type most suitable for the implementation.
 
-In order to provide out-of-the-box resource storage and retrieval Signal K server v2 includes a built-in `resources-provider` plugin for saving and retrieving resources using the server file system._
+In order to provide out-of-the-box resource storage and retrieval Signal K server v2 includes a built-in `resources-provider` plugin for saving and retrieving resources using the server file system.
 
 
 **See the following documents for more details:**
@@ -130,13 +130,7 @@ In order to provide out-of-the-box resource storage and retrieval Signal K serve
 ## Connection with v1 Full Data Model
 
 
-In the current implementation of the v2 API there is only a single `stream` endpoint and all values emitted as deltas will appear in the full data model regardless of whether the path is v2. This means that these values will be available under the equivalent `/signalk/v1/api` path as well as `/signalk/v2/api`.
-
-_Example: Course data will be available under both_
-`/signalk/v2/api/vessels/self/navigation/course` and 
-`/signalk/v1/api/vessels/self/navigation/course`.
-
-This may change with future implementations of the v2 API and therefore should not be relied on in future. 
+In the current implementation of the v2 API there is only a single `stream` endpoint and all values emitted as deltas will appear there, but deltas sent as `v2` will not appear the full data model. This means that these values will only be available under the equivalent `/signalk/v2/api` path.
 
 
 ### Stream updates
@@ -178,7 +172,7 @@ and not values sent separately.
 }
 ```
 
-## Deprecatiions:
+## Deprecations:
 
 ## Resource IDs prefix
 
@@ -219,15 +213,20 @@ The v1 paths are flagged for deprecation:
 
 Applications and plugins that reference these paths should use the equivalent paths under `/signalk/v2/api/vessels/self/navigation/course`.
 
-#### Known Issues
+#### Known Issues / impacts
 
-The following plugins have been identified as requiring an update to use v2:
-- **@signalk/signalk-to-nmea0183** ([PR #91](https://github.com/SignalK/signalk-to-nmea0183/pull/91))
-- **@signalk/signalk-to-nmea2000** ([PR #63](https://github.com/SignalK/signalk-to-nmea2000/pull/63))
-- **@signalk/n2k-signalk** ([PR #247](https://github.com/SignalK/n2k-signalk/pull/247))
+The following plugins have been identified as requiring updates to support v2:
+- **@signalk/signalk-to-nmea0183** 
+- **@signalk/signalk-to-nmea2000** 
+- **@signalk/n2k-signalk**
 
 - **signalk-derived-data** (navigation calculations can be replaced by use of new `@signalk/course-provider` plugin)
-- **freeboard-sk-helper** (update to v2 compatible version required: `npm i freeboard-sk-helper@beta`)
+- **freeboard-sk** (update to v2 compatible version required: `npm i freeboard-sk@beta`)
+- **freeboard-sk-helper** (no longer required with freeboard-sk v2)
+
+- **@signalk/charts-plugin** (Updated to support both v1 & v2 paths. [PR #20](https://github.com/SignalK/charts-plugin/pull/27))
+- **sk-resources-fs** (deprecated - use `@signalk/resources-provider` plugin instead)
+- **ca-reports** 
 
 
 ### Resources
@@ -239,15 +238,8 @@ The Resources API has updated the definition of the following resources:
 - `notes`: removed `geohash` and `region` attributes, added `href` and `properties` attributes.
 - `charts`: There has been a significant changes to include support for WMS, WMTS and TileJSON sources. Please see the [Resources API definition](https://github.com/SignalK/signalk-server/blob/resources_course_api/src/api/resources/openApi.json) for details.
 
-`POST` operations to the `routes`, `waypoints` and `regions` paths no longer use a resource record object as a payload. POST operations can  facilitate resource creation with only a minimal number of details supplied. Please consult [Resources API definition](https://github.com/SignalK/signalk-server/blob/resources_course_api/src/api/resources/openApi.json) for details.
+Please consult [Resources API definition](https://github.com/SignalK/signalk-server/blob/resources_course_api/src/api/resources/openApi.json) for details.
 
-
-#### Known Issues
-
-The following plugins have been identified as requiring an update to support v2:
-- **@signalk/charts-plugin** ([PR #20](https://github.com/SignalK/charts-plugin/pull/20))
-- **sk-resources-fs** (deprecated - use `@signalk/resources-provider` plugin instead)
-- **ca-reports** 
 
 
 
