@@ -85,6 +85,11 @@ Now you can configure, at the Signal K server, a NMEA 2000 connection as "Yacht 
 
 Tested with YDWG-02, YDNR-02
 
+### NMEA 2000 inputs are not working
+
+Get a log of your NMEA2000 bus data with something like `/usr/lib/node_modules/signalk-server/node_modules/canboatjs/bin/actisense-serialjs /dev/ttyUSB0 > /tmp/actisense.log`.
+
+Share the resulting file, preferably via Dropbox, Google Drive, Github Gist or something similar so that you can just share the url.
 
 ### How to add missing units and static data (e.g.: displayName)
 
