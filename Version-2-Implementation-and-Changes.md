@@ -100,6 +100,42 @@ Calculated data relating to the active course are available at the path `/signal
 
 ```
 
+---
+
+### NMEA0183 / NMEA2000 message processing:
+
+As stated previously the Course API ensures a cohesive data set by ensuring values are set in ALL related SK paths for the given operation. 
+
+An NMEA data stream is also a source of course data which has traditionally been used to populate various Signal K paths via the `n2k-signalk` and `nmea0183-signalk` plugins. 
+
+**In order to align with V2 API course operations, it is proposed that plugins processing incoming data streams (i.e. NMEA, SEATALK, etc) populate course data by invoking the V2 Course API endpoints.**
+
+In practise this would mean collecting and processing data received from the relevant sentences / pgns to compose a Course API request.
+
+**Example 1: Vessel is navigating to a location**
+1. Retrieve the destination location (lat/lon) from the NMEA data stream
+1. Create a request containing the loaction lat/lon
+1. Issue a request to `signalk/v2/api/vessels/self/navigation/course/destination`
+
+```typescript
+HTTP PUT '/signalk/v2/api/vessels/self/navigation/course/destination' {"position": {"latitude": -60.5, "longitude": -166.7}}
+```
+
+**Example 2: Vessel is navigating a route**
+1. Retrieve the route details and points from the NMEA data stream
+1. Compile route information into a Signal K Route record
+1. Create a Signal K route resource by issuing a POST request to `signalk/v2/api/resources/routes` and record the `route_id` in the response
+1. Issue a request to `signalk/v2/api/vessels/self/navigation/course/activeRoute`
+
+```typescript
+HTTP PUT '/signalk/v2/api/vessels/self/navigation/course/activeRoute' {"href": "/resources/routes/5242d307-fbe8-4c65-9059-1f9df1ee126f"}
+```
+
+**Conflicting course information from connected devices.**
+
+See [signalk-server Issue 1522](https://github.com/SignalK/signalk-server/issues/1522) regarding options for addressing the situation where the course data being received from a connected NMEA device in in conflict with that set via the Course API.
+
+---
 ### Course Computer ([Course Provider Plugin](https://github.com/SignalK/coursedata-provider-plugin))
 
 
