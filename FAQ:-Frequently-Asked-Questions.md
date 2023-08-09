@@ -1,5 +1,21 @@
 Please, feel free to add new entries, if you can include the answer. Questions without answers in [Signal K Slack](https://app.slack.com/client/T02ENM6QA/C02ENM6QJ) ([join](http://slack-invite.signalk.org/)) or as Github Issues.
 
+### Something's wrong, I need to reinstall / reset my system
+
+On a Linux system the server is installed with the -g global option at `/usr/lib/node_modules/signalk-server`. Check that this is the case from the command line with `ls /usr/lib/node_modules/signalk-server`, which should produce a list of files. Remove that directory with `sudo rm -rf /usr/lib/node_modules/signalk-server` and the server installation is removed. You can then reinstall with `npm install -g signalk-server` and optionally run `signalk-server-setup`.
+
+Your own settings, the plugins that you've installed and their settings and data are stored under `$HOME/.signalk`. If you have trouble with plugins' code you can reinstall all plugins by first removing `$HOME/.signalk/node_modules` and then running `npm install` in `$HOME/.signalk`, which will install all the plugins listed in `$HOME/.signalk/package.json`. Finalise the reinstall with server restart.
+
+The plugins' settings and data are stored in files under `$HOME/.signalk/plugin-config-data`, so you can disable all plugins and just one acting up but removing or manually editing files there.
+
+### Server update not updating the server version
+
+Symptoms: server update proceeds without errors, but after restart the server is still running the previous version.
+
+The reason is that a Node.js update has changed the location of global `node_modules` directory. The server startup script is pointing to the old location but server update installs the new version in the new location. 
+
+You can check if you have both `/usr/lib/node_modules` and `/usr/local/lib/node_modules` directories and which one `$HOME/.signalk/signalk-server` is using. Change it to use `/usr/local/lib/node_modules` and restart the server from the admin UI or with `sudo systemctl restart signalk.service`.
+
 ### How do I send data to the server?
 
 [PUT](https://signalk.org/specification/1.5.0/doc/put.html) is for making changes that have some real world consequences, like turning on the anchor light. For PUT requests to work there must be a PUT handler registered for the path in question, that carries out the action, like turning the light on or off. There are also plugins that interface with external systems, like [NMEA 2000 controlled switches](https://www.npmjs.com/package/signalk-n2k-switching), that register corresponding PUT handlers.
@@ -225,18 +241,3 @@ $ git clone git@github.com:SignalK/signalk-server.git && pushd signalk-server &&
 $ bin/n2k-from-file
 ```
 
-### Server update not updating the server version
-
-Symptoms: server update proceeds without errors, but after restart the server is still running the previous version.
-
-The reason is that a Node.js update has changed the location of global `node_modules` directory. The server startup script is pointing to the old location but server update installs the new version in the new location. 
-
-You can check if you have both `/usr/lib/node_modules` and `/usr/local/lib/node_modules` directories and which one `$HOME/.signalk/signalk-server` is using. Change it to use `/usr/local/lib/node_modules` and restart the server from the admin UI or with `sudo systemctl restart signalk.service`.
-
-### Something's wrong, I need to reinstall / reset my system
-
-On a Linux system the server is installed with the -g global option at `/usr/lib/node_modules/signalk-server`. Check that this is the case from the command line with `ls /usr/lib/node_modules/signalk-server`, which should produce a list of files. Remove that directory with `sudo rm -rf /usr/lib/node_modules/signalk-server` and the server installation is removed. You can then reinstall with `npm install -g signalk-server` and optionally run `signalk-server-setup`.
-
-Your own settings, the plugins that you've installed and their settings and data are stored under `$HOME/.signalk`. If you have trouble with plugins' code you can reinstall all plugins by first removing `$HOME/.signalk/node_modules` and then running `npm install` in `$HOME/.signalk`, which will install all the plugins listed in `$HOME/.signalk/package.json`. Finalise the reinstall with server restart.
-
-The plugins' settings and data are stored in files under `$HOME/.signalk/plugin-config-data`, so you can disable all plugins and just one acting up but removing or manually editing files there.
