@@ -102,6 +102,12 @@ Now you can configure, at the Signal K server, a NMEA 2000 connection as "Yacht 
 
 Tested with YDWG-02, YDNR-02
 
+#### How do I configure a [Actisense W2K-1]( https://actisense.com/products/w2k-1-nmea-2000-wifi-gateway/) as a NMEA 2000 source?
+
+Configure a Server on W2K-1 with format N2K ASCII, direction Both, protocol TCP.
+
+Now you can configure, at the Signal K server, a NMEA 2000 connection as "W2K-1 N2K ASCII (canboatjs)".
+
 ### NMEA 2000 inputs are not working
 
 Get a log of your NMEA2000 bus data with something like `/usr/lib/node_modules/signalk-server/node_modules/canboatjs/bin/actisense-serialjs /dev/ttyUSB0 > /tmp/actisense.log`.
