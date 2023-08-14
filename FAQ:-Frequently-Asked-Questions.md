@@ -55,6 +55,7 @@ _Supported NMEA 2000 gateways_
 Node.js Signal K server gateway support is determined by the devices supported by [canboat(js)](https://github.com/canboat). At the time of writing, the following gateways are supported:
 
 - [Actisense NGT-1](https://www.actisense.com/products/ngt-1-nmea-2000-to-pc-interface/)
+- [Actisense W2K-1](https://actisense.com/products/w2k-1-nmea-2000-wifi-gateway/)
 - [Digital Yacht iKonvert](https://digitalyacht.co.uk/product/ikonvert-nmea-2000-to-usb/)
 - [Digital Yacht NavLink 2](https://digitalyachtamerica.com/product/navlink2/)
 - [SH-ESP32 with NMEA 2000 USB gateway software](https://hatlabs.fi/sh-esp32-nmea-2000-usb-gateway-tutorial/)
