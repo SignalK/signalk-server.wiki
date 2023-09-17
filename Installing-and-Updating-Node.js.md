@@ -8,7 +8,7 @@ It's highly recommended that you have a backup. [This blogpost](https://pysselil
 
 ### How to update Node and SK under Raspberry OS
 
-Follow [instructions for Ubuntu and Debian based distributions like Raspberry Pi OS](https://github.com/nodesource/distributions#installation-instructions).
+Follow [instructions for Ubuntu and Debian based distributions like Raspberry Pi OS at NodeSource Distributions](https://github.com/nodesource/distributions#installation-instructions).
 
 Use the following command to check the install
     
