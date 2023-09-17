@@ -1,5 +1,5 @@
 ### Introduction
-Starting with Signal K(SK) server version 2.0.0 the recommended Node.js version is 18. [18 is the active LTS](https://nodejs.org/en/about/releases/) (Long Term Support) version in 2023. Node 10 is past its end of life and won't receive any (security) updates.
+Starting with Signal K(SK) server version 2.0.0 the **recommended Node.js version is 18**. [18 is the active LTS](https://nodejs.org/en/about/releases/) (Long Term Support) version in 2023. Node 10 is past its end of life and won't receive any (security) updates.
 
 The best way to upgrade, to Node.js 18, is to start from scratch with a new OS and doing a new SK install, but with some fixes, described below, an existing installation can hopefully be upgraded.
 
@@ -7,12 +7,8 @@ The best way to upgrade, to Node.js 18, is to start from scratch with a new OS a
 It's highly recommended that you have a backup. [This blogpost](https://pysselilivet.blogspot.com/2017/11/rpi-clone-raspberry-boot-disk.html) describes how to create a bootable copy of your existing installation. The method can also be used to create a bootable SSD or USB drive.
 
 ### How to update Node and SK under Raspberry OS
-In a terminal/ssh session issue the following
 
-    sudo apt update
-    curl -sL https://deb.nodesource.com/setup_18.x | sudo -E bash -
-    sudo apt-get install -y nodejs
-    sudo npm install -g npm@latest
+Follow [instructions for Ubuntu and Debian based distributions like Raspberry Pi OS](https://github.com/nodesource/distributions#installation-instructions).
 
 Use the following command to check the install
     
