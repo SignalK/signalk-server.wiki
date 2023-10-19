@@ -22,6 +22,19 @@ You can check if you have both `/usr/lib/node_modules` and `/usr/local/lib/node_
 
 Sensor data / new values for something are sent as [delta messages](https://signalk.org/specification/1.5.0/doc/data_model.html#delta-format) over the [WebSocket connection](https://signalk.org/specification/1.5.0/doc/streaming_api.html). The simplest delta is `{"updates":[{"values": [{"path":"a.b", "value":3.14}]}]}`.
 
+### How to send data from a script to Node-Red (on the server?
+
+Node-Red can be an HTTP end-point listening for incoming requests. This can be done with the node "http in" with "Method = PUT" and "URL = /SomeThing".
+Now you can send an HTTP 'PUT' with data as `'{"value": data}'`. This can be done from a script with `curl` like so:
+`curl -X PUT -H "Authorization: JWT YourToken" -H "Content-Type: application/json" -d '{"status": $SomeVAR}' http://ip:3000/plugins/signalk-node-red/redApi/SomeThing`, but first we need to create `YourToken` for authentication. This is documented [here](https://github.com/SignalK/signalk-server/blob/master/bin/signalk-generate-token). But as an example:
+`pi@raspberrypi:~/.signalk $ signalk-generate-token -u admin -e 5y -s ~/.signalk/security.json`. Maybe first create another user instead of using 'admin'.
+The Node-Red flow needs one other node, to finish the open connection `curl` created. It is just a simple "http response node" which needs no further configuration. As an example that works with above `curl`-command you can copy and import this:
+`[{"id":"ddbadbfbb6ed48b9","type":"http in","z":"85fb2be4229c3180","name":"SomeThing","url":"/SomeThing","method":"put","upload":false,"swaggerDoc":"","x":320,"y":940,"wires":[["741f04c747171fe5","7d19519a8c98ea10"]]},{"id":"7d19519a8c98ea10","type":"http response","z":"85fb2be4229c3180","name":"","statusCode":"","headers":{},"x":530,"y":900,"wires":[]}]`
+What can it be used for:
+- have systemd init files send the status of the process in the 'service '-block with `ExecStart` and `ExecStop` which can be used with KIP buttons for status feedback.
+- have a script collect data and send it into SignalK via Node-Red
+
+
 ### How do I output data via a serial connection?
 
 See [Events and Outputting data](https://github.com/SignalK/signalk-server/wiki/Events-and-Outputting-Data).
