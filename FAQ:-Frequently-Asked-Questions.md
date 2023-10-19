@@ -22,7 +22,7 @@ You can check if you have both `/usr/lib/node_modules` and `/usr/local/lib/node_
 
 Sensor data / new values for something are sent as [delta messages](https://signalk.org/specification/1.5.0/doc/data_model.html#delta-format) over the [WebSocket connection](https://signalk.org/specification/1.5.0/doc/streaming_api.html). The simplest delta is `{"updates":[{"values": [{"path":"a.b", "value":3.14}]}]}`.
 
-### How to send data from a script to Node-Red (on the server?
+### How to send data from a script to Node-Red?
 
 Node-Red can be an HTTP end-point listening for incoming requests. This can be done with the node "http in" with "Method = PUT" and "URL = /SomeThing".
 Now you can send an HTTP 'PUT' with data as `'{"value": data}'`. This can be done from a script with `curl` like so:
