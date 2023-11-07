@@ -121,6 +121,16 @@ Configure a Server on W2K-1 with format N2K ASCII, direction Both, protocol TCP.
 
 Now you can configure, at the Signal K server, a NMEA 2000 connection as "W2K-1 N2K ASCII (canboatjs)".
 
+#### How can I use CAN interface when running Signal K Server in a Docker container?
+
+As Socketcan exposes the CAN bus to the operating system as a network interface (to enable multiple applications to consume the bus), the interface is not available in any container within a bridge (default) network mode. There are basically two methods for making your CAN transceiver available within the Docker container:
+
+1. The simplest option is to run the container in [host network mode](https://docs.docker.com/network/drivers/host/). The downside is that Docker's fundamental intention of running applications in isolation from the host doesn't happen with host networking. Also, the feature is only available on Linux hosts. Several other considerations should be taken into account, more can be read in Docker documentation. An example Ansible configuration of this setup can be found here: https://github.com/tkurki/marinepi-provisioning/blob/master/roles/signalk-docker/templates/docker-compose.j2
+2. In order to preserve isolation, Docker container needs to be configured in bridged network mode where host network interfaces are not available. However, this limitation can be overcome by configuring a virtual can network device pair with [vxcan kernel module](https://github.com/torvalds/linux/blob/master/drivers/net/can/vxcan.c) and moving the other end of the virtual network to the container's network namespace. To route the actual N2K communication to the virtual CAN network, a bi-directional gateway is configured using [cangw](https://manpages.debian.org/testing/can-utils/cangw.1.en.html) kernel module from canutils. The solution walkthrough is described in a [blog post](https://www.lagerdata.com/articles/forwarding-can-bus-traffic-to-a-docker-container-using-vxcan-on-raspberry-pi) from Lagerdata. An example Ansible configuration can be found here: https://github.com/plektra/vega-ansible/blob/main/roles/signalk/tasks/main.yml
+
+One challenge with the second solution is that Signal K Server establishes NMEA2000 connections in the startup and if the connection fails to initialize, it won't be retried. This is particularly relevant, as the vxcan interface must be moved to a running container's network namespace, meaning that the container must be running before the interface can be made available within the container runtime. This issue has been addressed in [canboatjs](https://github.com/canboat/canboatjs/issues/260) project. It also seems that if the interface is made available as soon as the container is started, canboatjs is able to pick it up. See the above Ansible example for a Systemd script that listens to Docker events and attaches the virtual network automatically to the container when it's started.
+
+
 ### NMEA 2000 inputs are not working
 
 Get a log of your NMEA2000 bus data with something like `/usr/lib/node_modules/signalk-server/node_modules/canboatjs/bin/actisense-serialjs /dev/ttyUSB0 > /tmp/actisense.log`.
@@ -260,4 +270,3 @@ $ git clone git@github.com:SignalK/set-system-time.git && pushd set-system-time 
 $ git clone git@github.com:SignalK/signalk-server.git && pushd signalk-server && npm install && npm link @signalk/set-system-time
 $ bin/n2k-from-file
 ```
-
