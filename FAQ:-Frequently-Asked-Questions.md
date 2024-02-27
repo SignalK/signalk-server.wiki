@@ -8,6 +8,31 @@ Your own settings, the plugins that you've installed and their settings and data
 
 The plugins' settings and data are stored in files under `$HOME/.signalk/plugin-config-data`, so you can disable all plugins and just one acting up but removing or manually editing files there.
 
+### Migrating the Signal K(SK) server to a new server with settings and plugins
+
+On the source SK server update the server and all plugins. 
+The following objects are needed on the target SK server
+
+* `$HOME/.signalk/package.json`, file
+* `$HOME/.signalk/settings.json`, file
+* `$HOME/.signalk/plugin-config-data`, directory
+
+Create a target server installing Signal K, logon and then remove/rename
+
+* `$HOME/.signalk/node_modules` (Will disable the installed plugins)
+* `$HOME/.signalk/settings.json` (SK server settings)
+* `$HOME/.signalk/package.json` (Node.js metadata)
+
+Restore the files `settings.json` and `package.json`, from the source server, to target server in folder `$HOME/.signalk/`
+
+In `$HOME/.signalk/` run `npm install` which will install all the plugins listed in `package.json`
+
+Remove/rename `$HOME/.signalk/plugin-config-data` (Plugin settings)
+
+Restore the `plugin-config-data` folder, from the source server, to target server in folder `$HOME/.signalk/`
+
+Restart the SK target server and check the result.
+
 ### Server update not updating the server version
 
 Symptoms: server update proceeds without errors, but after restart the server is still running the previous version.
