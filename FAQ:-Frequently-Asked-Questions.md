@@ -2,7 +2,7 @@ Please, feel free to add new entries, if you can include the answer. Questions w
 
 ### Something's wrong, I need to reinstall / reset my system
 
-On a Linux system the server is installed with the -g global option at `/usr/lib/node_modules/signalk-server`. Check that this is the case from the command line with `ls /usr/lib/node_modules/signalk-server`, which should produce a list of files. Remove that directory with `sudo rm -rf /usr/lib/node_modules/signalk-server` and the server installation is removed. You can then reinstall with `npm install -g signalk-server` and optionally run `signalk-server-setup`.
+On a Linux system the server is installed with the -g global option at `/usr/lib/node_modules/signalk-server`. Check that this is the case from the command line with `ls /usr/lib/node_modules/signalk-server`, which should produce a list of files. Remove that directory with `sudo rm -rf /usr/lib/node_modules/signalk-server` and the server installation is removed. You can then reinstall with `sudo npm install -g signalk-server` and optionally run `signalk-server-setup`.
 
 Your own settings, the plugins that you've installed and their settings and data are stored under `$HOME/.signalk`. If you have trouble with plugins' code you can reinstall all plugins by first removing `$HOME/.signalk/node_modules` and then running `npm install` in `$HOME/.signalk`, which will install all the plugins listed in `$HOME/.signalk/package.json`. Finalise the reinstall with server restart.
 
