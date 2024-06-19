@@ -165,10 +165,13 @@ Share the resulting file, preferably via Dropbox, Google Drive, Github Gist or s
 ### How to add missing units and static data (e.g.: displayName)
 
 The metadata are provided by the Signal K schema on the server.
-If they do not appear in the original schema, server's Data Browser, webapps like InstrumentPanel and mobile apps like WilhelmSK can not retrieve the unit for display and conversions.
+If they do not appear in the original schema, server's Data Browser, webapps like InstrumentPanel, KIP and mobile apps like WilhelmSK can not retrieve the unit for display and conversions.
 
-You can add the missing units to your `baseDeltas.json` file. [The known units are defined in the schema files](https://github.com/SignalK/specification/blob/master/schemas/definitions.json#L87-L270).  
-If you don't have a `baseDeltas.json` file, please update your SignalK server version, it is too old and not supported anymore.
+Since [v2.8.0](https://github.com/SignalK/signalk-server/releases/tag/v2.8.0) you can add metadata fields in Data Browser:
+
+![Metadata Editing](https://private-user-images.githubusercontent.com/1049678/326233800-7316c49d-dd59-4832-bc2d-e7434cb4a819.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MTg3OTgzNzUsIm5iZiI6MTcxODc5ODA3NSwicGF0aCI6Ii8xMDQ5Njc4LzMyNjIzMzgwMC03MzE2YzQ5ZC1kZDU5LTQ4MzItYmMyZC1lNzQzNGNiNGE4MTkucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI0MDYxOSUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNDA2MTlUMTE1NDM1WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9OTI0MDU0MDA2NWU5OGExODEyN2M5ZDVjZmE0MjYzYzBkYWI2OTgwYTdhZDdlMWQyZmRkZWMzYmJmZGFhY2QwOSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmYWN0b3JfaWQ9MCZrZXlfaWQ9MCZyZXBvX2lkPTAifQ.aMju-B3WC8ELnoUUJUUS-c6nIjJznPhf0GnSNKUbo0g)
+
+Metadata is persisted in `baseDeltas.json` file where you can edit it manually. [The known units are defined in the schema files](https://github.com/SignalK/specification/blob/master/schemas/definitions.json#L87-L270).
 
 
 Locate the `~/.signalk/baseDeltas.json` file
