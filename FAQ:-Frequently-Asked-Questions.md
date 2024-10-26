@@ -1,4 +1,4 @@
-Please, feel free to add new entries, if you can include the answer. Questions without answers in [Signal K Slack](https://app.slack.com/client/T02ENM6QA/C02ENM6QJ) ([join](http://slack-invite.signalk.org/)) or as Github Issues.
+Please, feel free to add new entries, if you can include the answer. Questions without answers in [Discord Signal K](http://discord.com/channels/1170433917761892493/1170451335745912933) or as Github Issues.
 
 ### Something's wrong, I need to reinstall / reset my system
 
@@ -40,6 +40,13 @@ Symptoms: server update proceeds without errors, but after restart the server is
 The reason is that a Node.js update has changed the location of global `node_modules` directory. The server startup script is pointing to the old location but server update installs the new version in the new location. 
 
 You can check if you have both `/usr/lib/node_modules` and `/usr/local/lib/node_modules` directories and which one `$HOME/.signalk/signalk-server` is using. Change it to use `/usr/local/lib/node_modules` and restart the server from the admin UI or with `sudo systemctl restart signalk.service`.
+
+
+### Incorrect nodejs version
+Installing versions of nodejs higher than V18.x are known to cause problems with some plugins and CAN adaptors.
+Care should be taken when installing other applications (example Grafana) that can (depending on method of install) automatically update nodejs to V19 or higher. 
+If this occurs, the best solution is to uninstall nodejs, & then reinstall nodejs V18 ,
+followed by reinstall of signalk-server (for both these actions, refer Signalk installation instructions for more detail)
 
 ### How do I send data to the server?
 
