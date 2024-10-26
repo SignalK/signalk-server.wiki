@@ -47,6 +47,7 @@ Installing versions of nodejs higher than V18.x are known to cause problems with
 Care should be taken when installing other applications (example Grafana) that can (depending on method of install) automatically update nodejs to V19 or higher. 
 If this occurs, the best solution is to uninstall nodejs, & then reinstall nodejs V18 ,
 followed by reinstall of signalk-server (for both these actions, refer Signalk Server installation instructions for more detail)
+To check the version of nodejs installed, use command node -v from a terminal command line.
 
 ### How do I send data to the server?
 
