@@ -42,13 +42,6 @@ The reason is that a Node.js update has changed the location of global `node_mod
 You can check if you have both `/usr/lib/node_modules` and `/usr/local/lib/node_modules` directories and which one `$HOME/.signalk/signalk-server` is using. Change it to use `/usr/local/lib/node_modules` and restart the server from the admin UI or with `sudo systemctl restart signalk.service`.
 
 
-### Incorrect nodejs version
-Installing versions of nodejs higher than V18.x are known to cause problems with some plugins and CAN adaptors.
-Care should be taken when installing other applications (example Grafana) that can (depending on method of install) automatically update nodejs to V19 or higher. 
-If this occurs, the best solution is to uninstall nodejs, & then reinstall nodejs V18 ,
-followed by reinstall of signalk-server (for both these actions, refer Signalk Server installation instructions for more detail)
-To check the version of nodejs installed, use command node -v from a terminal command line.
-
 ### How do I send data to the server?
 
 [PUT](https://signalk.org/specification/1.5.0/doc/put.html) is for making changes that have some real world consequences, like turning on the anchor light. For PUT requests to work there must be a PUT handler registered for the path in question, that carries out the action, like turning the light on or off. There are also plugins that interface with external systems, like [NMEA 2000 controlled switches](https://www.npmjs.com/package/signalk-n2k-switching), that register corresponding PUT handlers.
