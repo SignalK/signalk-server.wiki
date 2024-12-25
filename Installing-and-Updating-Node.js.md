@@ -1,5 +1,5 @@
 ### Introduction
-Starting with Signal K(SK) server version 2.0.0 the **recommended Node.js version is 18**. [18 is the active LTS](https://nodejs.org/en/about/releases/) (Long Term Support) version in 2023. Node 10 is past its end of life and won't receive any (security) updates.
+Starting with Signal K(SK) server version 2.0.0 the **recommended minimum Node.js version is 18**. [18 is the active LTS](https://nodejs.org/en/about/releases/) (Long Term Support) version in 2023. Node 10 is past its end of life and won't receive any (security) updates.
 
 The best way to upgrade, to Node.js 18, is to start from scratch with a new OS and doing a new SK install, but with some fixes, described below, an existing installation can hopefully be upgraded.
 
