@@ -1,7 +1,6 @@
-### Introduction
-Starting with Signal K(SK) server version 2.0.0 the **recommended minimum Node.js version is 18**. [18 is the active LTS](https://nodejs.org/en/about/releases/) (Long Term Support) version in 2023. Node 10 is past its end of life and won't receive any (security) updates.
+As of signalk-server [2.14.0](https://github.com/SignalK/signalk-server/releases/tag/v2.14.0), Node.js 20 is the minimum supported version, with 22 being recommended.
 
-The best way to upgrade, to Node.js 18, is to start from scratch with a new OS and doing a new SK install, but with some fixes, described below, an existing installation can hopefully be upgraded.
+The best way to upgrade is to start from scratch with a new OS and doing a new SK install, but with some fixes, described below, an existing installation can hopefully be upgraded.
 
 ### Backup
 It's highly recommended that you have a backup. [This blogpost](https://pysselilivet.blogspot.com/2017/11/rpi-clone-raspberry-boot-disk.html) describes how to create a bootable copy of your existing installation. The method can also be used to create a bootable SSD or USB drive.
@@ -14,9 +13,9 @@ Use the following command to check the install
     
     node -v && npm -v
 
-which will report, something like, `v18.15.0, 9.5.0` which are the versions of "node" and "npm"
+which will report, something like, `v22.14.0, 11.3.0` which are the versions of "node" and "npm"
 
-The SK server is updated via [SK dashboard ](https://github.com/SignalK/signalk-server/blob/master/raspberry_pi_installation.md#update-signal-k-node-server) or issue the command
+The SK server is updated via [SK dashboard](https://github.com/SignalK/signalk-server/blob/master/raspberry_pi_installation.md#update-signal-k-node-server) or issue the command
 
     sudo npm install -g signalk-server
 
@@ -61,14 +60,10 @@ This will install all the plugins, and their dependencies, in `/home/pi/.signalk
 
 It could also be that the failed plugin is not updated to use Node 16 and therefore you have to contact the developer. In Appstore at every plugin line there is "I" which you can click on. This will take to the NPM website and at the right you will find "Repository". Click on that link and at Github create an issue.
 
-### After upgrading to Node 18  
+### After upgrading Node
 Under Linux, depending on the migration method, the location of the `node` binary may change. It can be located at `/usr/bin/node` or `/usr/local/bin/node` and sometimes both.  
 Check the contents of the PATH variable and which version of `node` it will use first. If possible clean it up so that you only have one.  
 
-If some warnings appear during the Signal K server update, the messages below do not prevent the server from working properly.  
+If some warnings appear during the Signal K server update, the messages below do not prevent the server from working properly.
 
 - npm WARN deprecated core-js@2.6.12: core-js@<3.4 is no longer maintained and not recommended for usage due to the number of issues. Because of the V8 engine whims, feature detection in old core-js versions could cause a slowdown up to 100x even if nothing is polyfilled. Please, upgrade your dependencies to the actual version of core-js.
-
-### Plugin details
-
-- Node-RED: starting with v2.12.0 uses Node-RED v2 that is no longer supported on Node 10
