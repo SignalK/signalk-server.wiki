@@ -145,10 +145,19 @@ Tested with YDWG-02, YDNR-02
 
 ##### Firmware >= 1.3878
 
-Go to Settings -> Serial and set the Tx Format to N2K ASCII for the DS1 Interface
-Now you can configure, at the Signal K server, a NMEA 2000 connection as "W2K-1 N2K ASCII (canboatjs)", port 60001
+Go to Setting -> Data Server and enable the DS2 Server, Direction Both, port 60002
 
-(note that I have been unable to get the DS2 or DS3 Server ports to work at all)
+<img width="1147" alt="image" src="https://github.com/user-attachments/assets/c5a34b69-9ad4-4a98-a23e-e7183175320c" />
+
+Go to Settings -> Serial and set the Tx Format to N2K ASCII for the DS2 Interface
+
+<img width="1149" alt="image" src="https://github.com/user-attachments/assets/a1321b13-27f7-4244-ae9e-7d7b980f4cf3" />
+
+Go to Settings -> Routing and enable DS2 for Source N2K and N2KV1 for Source DS2
+
+<img width="1143" alt="image" src="https://github.com/user-attachments/assets/601be157-384d-41f0-a685-89e45c31da22" />
+
+Now you can configure, at the Signal K server, a NMEA 2000 connection as "W2K-1 N2K ASCII (canboatjs)", port 60002
 
 ##### Older Firmware
 
