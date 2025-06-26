@@ -143,8 +143,16 @@ Tested with YDWG-02, YDNR-02
 
 #### How do I configure a [Actisense W2K-1]( https://actisense.com/products/w2k-1-nmea-2000-wifi-gateway/) as a NMEA 2000 source?
 
-Configure a Server on W2K-1 with format N2K ASCII, direction Both, protocol TCP.
+##### Firmware >= 1.3878
 
+Go to Settings -> Serial and set the Tx Format to N2K ASCII for the DS1 Interface
+Now you can configure, at the Signal K server, a NMEA 2000 connection as "W2K-1 N2K ASCII (canboatjs)", port 60001
+
+(note that I have been unable to get the DS2 or DS3 Server ports to work at all)
+
+##### Older Firmware
+
+Configure a Server on W2K-1 with format N2K ASCII, direction Both, protocol TCP.
 Now you can configure, at the Signal K server, a NMEA 2000 connection as "W2K-1 N2K ASCII (canboatjs)".
 
 #### How can I use CAN interface when running Signal K Server in a Docker container?
