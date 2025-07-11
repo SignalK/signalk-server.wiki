@@ -256,8 +256,6 @@ You can also add other missing static data, like `environment.depth.transducerTo
 
 ### How can I get remote access to Signal K?
 
-* [Signal K Cloud](https://github.com/sbender9/signalk-cloud/blob/master/README.md) - your data will be public
-
 The following solutions provide direct access to your server.
 
 * [ngrok.com](http://ngrok.com)
