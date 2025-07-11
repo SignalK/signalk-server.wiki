@@ -114,7 +114,6 @@ CAN interface devices with galvanic isolation, in alphabetical order:
 - [CANable Pro](https://canable.io) - with `candlelight` firmware
 - [PEAK CANbus products](https://www.peak-system.com/Products.57.0.html?&L=1) - I tested the PCI-e and USB products, but it stands to reason that others would work too*
 - [RUSOKU TouCAN Marine isolated USB to CAN NMEA2000 converter](https://www.rusoku.com/products/toucan-marine) using `SocketCAN` driver
-- [Sailor Hat for Raspberry Pi](https://hatlabs.fi/product/sh-rpi/)
 - [Waveshare 2-Channel Isolated CAN Expansion HaT](https://www.waveshare.com/2-ch-can-hat.htm)
 
 _*Note: PEAK provides SLCAN drivers, but they should not be necessary on Linux. When using SLCAN the CAN adapters shows up as a serial device instead of a socketcan device._
