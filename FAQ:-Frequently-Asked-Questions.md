@@ -6,6 +6,8 @@ On a Linux system the server is installed with the -g global option at `/usr/lib
 
 Your own settings, the plugins that you've installed and their settings and data are stored under `$HOME/.signalk`. If you have trouble with plugins' code you can reinstall all plugins by first removing `$HOME/.signalk/node_modules` and then running `npm install` in `$HOME/.signalk`, which will install all the plugins listed in `$HOME/.signalk/package.json`. Finalise the reinstall with server restart.
 
+You can install a specific verson of a plugin by running `npm install some-plugin@1.2.3` in `$HOME/.signalk`.
+
 The plugins' settings and data are stored in files under `$HOME/.signalk/plugin-config-data`, so you can disable all plugins and just one acting up but removing or manually editing files there.
 
 ### Migrating the Signal K(SK) server to a new server with settings and plugins
