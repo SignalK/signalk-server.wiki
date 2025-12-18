@@ -10,6 +10,10 @@ You can install a specific verson of a plugin by running `npm install some-plugi
 
 The plugins' settings and data are stored in files under `$HOME/.signalk/plugin-config-data`, so you can disable all plugins and just one acting up but removing or manually editing files there.
 
+### NMEA2000 Socketcan not working
+
+After a server update you may encounter error message "unable to load native socketcan interface", there is no NMEA2000 data and the connection is in error state in Dashboard. See [related issue for instructions on how to fix it.](https://github.com/SignalK/signalk-server/issues/1870#issuecomment-2619882616).
+
 ### Migrating the Signal K(SK) server to a new server with settings and plugins
 
 On the source SK server update the server and all plugins. 
